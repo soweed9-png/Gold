@@ -1,0 +1,330 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>عجلة جان للذهب</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: toolbar on top, wheel beside the levels table, stacked on phones */
+:root{
+  --bg:#eef0ee; --panel:#fbfaf5; --fg:#1d2433; --muted:#5d6472; --line:#c3b393;
+  --cell:#fbf7ea; --band:#e4d2b4; --gold:#a9781c; --red:#b3261e; --blue:#175a8c; --black:#1d2433;
+  --cur:#ffe45c; --curfg:#1d2433; --g:#74c592; --r:#e58a8a; --o:#f5b45c;
+  --t3:#e6e0f8; --t6:#cfc2f2; --t9:#b29ee8; --tes:#5b3fb5; --fib:#00796b; --fibbg:#bfe5de;
+  --display:"Reem Kufi","Tajawal",Tahoma,sans-serif; --body:"Tajawal",Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151d; --panel:#181e29; --fg:#ece6d6; --muted:#a3a9b6; --line:#4b4638;
+  --cell:#1c222e; --band:#38301f; --gold:#d9a94a; --red:#ff8a80; --blue:#7cc0f0; --black:#ece6d6;
+  --cur:#ffd83d; --curfg:#14181f; --g:#1f6b41; --r:#8a2f35; --o:#8a5a14;
+  --t3:#2a2646; --t6:#3b3269; --t9:#524394; --tes:#b9a6ff; --fib:#4fd8c4; --fibbg:#155048; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151d; --panel:#181e29; --fg:#ece6d6; --muted:#a3a9b6; --line:#4b4638;
+  --cell:#1c222e; --band:#38301f; --gold:#d9a94a; --red:#ff8a80; --blue:#7cc0f0; --black:#ece6d6;
+  --cur:#ffd83d; --curfg:#14181f; --g:#1f6b41; --r:#8a2f35; --o:#8a5a14;
+  --t3:#2a2646; --t6:#3b3269; --t9:#524394; --tes:#b9a6ff; --fib:#4fd8c4; --fibbg:#155048; color-scheme:dark}
+.fibline{fill:none;stroke:var(--fib);stroke-width:3.5;stroke-dasharray:5 2.5;pointer-events:none}
+#fib[aria-pressed="true"]{background:var(--fibbg);border-color:var(--fib);font-weight:700}
+#fibBox{margin-top:18px}
+.fibin{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fibin .field{flex:1 1 100px;min-width:0}
+.fibin input{width:100%;box-sizing:border-box;font-size:1rem}
+select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+#ferr{color:var(--red);margin:0 0 6px}
+#ferr:empty{display:none}
+#fibBox td:last-child{font-size:.8rem;font-weight:500}
+.tri{fill:none;stroke:var(--tes);stroke-width:2.5;opacity:.6;pointer-events:none}
+#tesla[aria-pressed="true"]{background:var(--t6);border-color:var(--tes);font-weight:700}
+#teslaBox{margin-top:18px}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6}
+main{max-width:1280px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-size:1.7rem;margin:0 0 12px;color:var(--gold)}
+h2{font-size:1.05rem;margin:0 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label,.field span{font-size:.85rem;color:var(--muted)}
+.row{display:flex;gap:6px;direction:ltr}
+input,button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+input{width:9.5em;font-size:1.15rem;font-weight:700;text-align:center}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#status{margin:0 0 4px;font-weight:700}
+#status.bad{color:var(--red)}
+#err{color:var(--red);min-height:1.4em;margin:0 0 4px;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
+.scroll{overflow:auto;direction:ltr;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-height:88vh}
+#wheel{display:block;width:calc(var(--z,1) * min(100%, 86vh));height:auto;margin:0 auto;user-select:none}
+aside{min-width:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+th{font-size:.85rem;color:var(--muted);font-weight:500}
+td{font-weight:700}
+aside p{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+svg text{font-family:var(--body);fill:var(--fg);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c{fill:var(--cell);stroke:var(--line);stroke-width:.8}
+.band{fill:var(--band)}
+.tap{cursor:pointer}
+.tap:hover path{stroke:var(--gold);stroke-width:2}
+.t3{fill:var(--t3)}.t6{fill:var(--t6)}.t9{fill:var(--t9)}
+.m-g{fill:var(--g)}.m-r{fill:var(--r)}.m-o{fill:var(--o)}
+.cur{fill:var(--cur)}
+.lvl{fill:none;stroke:var(--gold);stroke-width:3;pointer-events:none}
+svg .n1{fill:var(--red)}svg .n2{fill:var(--blue)}svg .n0{fill:var(--black)}
+svg .oncur{fill:var(--curfg)}
+</style>
+
+<main dir="rtl" lang="ar">
+  <h1>عجلة جان للذهب XAUUSD</h1>
+  <div class="bar">
+    <div class="field">
+      <label for="price">السعر (دولار للأونصة)</label>
+      <div class="row">
+        <button type="button" id="down" aria-label="نقص دولار">−1</button>
+        <input id="price" inputmode="decimal" autocomplete="off" value="3753.71">
+        <button type="button" id="up" aria-label="زد دولار">+1</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>حجم العجلة</span>
+      <div class="row">
+        <button type="button" id="zout" aria-label="تصغير">−</button>
+        <button type="button" id="zin" aria-label="تكبير">+</button>
+      </div>
+    </div>
+    <button type="button" id="tesla" aria-pressed="true">تسلا 3-6-9</button>
+    <button type="button" id="fib" aria-pressed="true">فيبوناتشي</button>
+    <button type="button" id="clear">مسح ألواني</button>
+    <button type="button" id="live" hidden>رجّع السعر المباشر</button>
+  </div>
+  <p id="status" role="status">جاري جلب السعر… الرقم الظاهر ليس مباشر</p>
+  <p id="err" role="alert"></p>
+  <div class="layout">
+    <div class="scroll" id="scroll"><svg id="wheel" viewBox="0 0 1000 1000" role="img" aria-label="عجلة جان"></svg></div>
+    <aside>
+      <h2>مستويات الزوايا</h2>
+      <table>
+        <thead><tr><th>الزاوية</th><th>فوق</th><th>تحت</th></tr></thead>
+        <tbody id="levels"></tbody>
+      </table>
+      <div id="fibBox">
+        <h2>مستويات فيبوناتشي</h2>
+        <div class="fibin">
+          <div class="field"><label for="high">القمة</label><input id="high" inputmode="decimal" autocomplete="off" value="3900"></div>
+          <div class="field"><label for="low">القاع</label><input id="low" inputmode="decimal" autocomplete="off" value="3720"></div>
+          <div class="field"><label for="dir">الموجة</label><select id="dir"><option value="up">صاعدة</option><option value="down">هابطة</option></select></div>
+        </div>
+        <p id="ferr" role="alert"></p>
+        <table>
+          <thead><tr><th>النسبة</th><th>السعر</th><th>يتوافق مع</th></tr></thead>
+          <tbody id="flevels"></tbody>
+        </table>
+        <p>القمة 3900 والقاع 3720 مثال فقط، حط قمة وقاع الموجة من الشارت. المستويات محددة على العجلة بإطار أخضر متقطع.</p>
+      </div>
+      <div id="teslaBox">
+        <h2>أقرب مستويات تسلا</h2>
+        <table>
+          <thead><tr><th>الجذر الرقمي</th><th>فوق</th><th>تحت</th></tr></thead>
+          <tbody id="tlevels"></tbody>
+        </table>
+        <p>البنفسجي هو الأسعار اللي مجموع أرقامها ينتهي إلى 3 أو 6 أو 9، وكل ما غمق اللون زاد الرقم. المثلث يوصل زوايا 120° و240° و360°. فكرة 3-6-9 منسوبة لتسلا بدون مصدر موثق، وما هي نظرية تداول.</p>
+      </div>
+      <p>الخانة الصفراء هي سعرك، والخانات المحددة بإطار ذهبي هي مستويات الجدول.</p>
+      <p>اضغط على أي خانة سعر لتلوينها: أخضر، ثم أحمر، ثم برتقالي، ثم بدون لون.</p>
+      <p>السعر يتحدث تلقائياً كل 30 ثانية من gold-api.com، وهو ليس سعر إكسنس وقد يختلف عنه. إذا كتبت سعر بيدك يتوقف التحديث. العجلة أداة حسابية وليست توصية، وطريقتها ما لها إثبات علمي قوي.</p>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", $=function(id){return document.getElementById(id)};
+  var svg=$("wheel"), input=$("price");
+  var SIGNS=["نار الحمل","تراب الثور","هواء الجوزاء","ماء السرطان","نار الأسد","تراب العذراء","هواء الميزان","ماء العقرب","نار القوس","تراب الجدي","هواء الدلو","ماء الحوت"];
+  var DAYS=["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
+  var marks={}, price=3753.71, zoom=1, tesla=true;
+  try{
+    tesla=localStorage.getItem("tesla")!=="0";
+    marks=JSON.parse(localStorage.getItem("marks")||"{}")||{};
+    var p=parseFloat(localStorage.getItem("price"));
+    if(p>=37&&p<100000){price=p;input.value=p}
+  }catch(e){marks={}}
+  var fibOn=true;
+  try{
+    fibOn=localStorage.getItem("fib")!=="0";
+    ["high","low","dir"].forEach(function(id){var s=localStorage.getItem(id);if(s)$(id).value=s});
+  }catch(e){}
+  function num(s){
+    s=s.replace(/[٠-٩]/g,function(x){return x.charCodeAt(0)-1632}).replace("٫",".").replace(/,/g,"").trim();
+    return s===""?NaN:Number(s);
+  }
+  function fibLevels(){
+    var h=num($("high").value), l=num($("low").value), up=$("dir").value==="up";
+    if(!(l>0&&h>l&&h<100000)){$("ferr").textContent="لازم القمة تكون أكبر من القاع، وبالأرقام";return []}
+    $("ferr").textContent="";
+    return [0.236,0.382,0.5,0.618,0.786,1.272,1.618].map(function(r){
+      var ext=r>1, fromTop=up!==ext, v=fromTop?h-r*(h-l):l+r*(h-l);
+      return {r:r,v:v,c:Math.floor(v+1e-6)};
+    });
+  }
+  function save(){try{localStorage.setItem("marks",JSON.stringify(marks));localStorage.setItem("price",price)}catch(e){}}
+  function root(n){return n===0?0:1+(n-1)%9}
+  function pt(r,a){var t=a*Math.PI/180;return [500+r*Math.sin(t),500-r*Math.cos(t)]}
+  function sector(r0,r1,k){
+    var a=k*10-5,b=k*10+5,p=pt(r1,a),q=pt(r1,b),s=pt(r0,b),t=pt(r0,a);
+    return "M"+p+"A"+r1+" "+r1+" 0 0 1 "+q+"L"+s+"A"+r0+" "+r0+" 0 0 0 "+t+"Z";
+  }
+  function el(tag,attrs,parent,text){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs)e.setAttribute(k,attrs[k]);
+    if(text!==undefined)e.textContent=text;
+    (parent||svg).appendChild(e);return e;
+  }
+  function cell(r0,r1,k,txt,o){
+    o=o||{};
+    var g=el("g",o.g||{}), a=k*10, m=pt((r0+r1)/2,a);
+    el("path",{d:sector(r0,r1,k),"class":"c"+(o.cls?" "+o.cls:"")},g);
+    var at={x:m[0],y:m[1],"font-size":o.size||13,"font-weight":o.weight||500};
+    if(o.tcls)at["class"]=o.tcls;
+    if(o.rot){var rr=a%360;if(rr>90&&rr<270)rr-=180;at.transform="rotate("+rr+" "+m[0]+" "+m[1]+")";at.direction="rtl"}
+    el("text",at,g,txt);
+    return g;
+  }
+  var R0=176, W=40, RINGS=6;
+  function draw(){
+    var focused=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-p");
+    svg.textContent="";
+    var c=Math.floor(price), base=(Math.floor((c-1)/36)-1)*36;
+    var lv=[9,18,27,36], outline=[], fibs=fibOn?fibLevels():[], fibPaths=[];
+    for(var k=1;k<=36;k++){
+      var card=k%9===0, col="n"+(k%3);
+      cell(118,147,k,k,{cls:"band",tcls:col,weight:700});
+      cell(147,R0,k,root(k),{cls:"band",tcls:col,weight:700});
+      for(var i=0;i<RINGS;i++){
+        var v=base+i*36+k, isC=v===c, mk=marks[v];
+        var tr=root(v), cls=isC?"cur":mk?"m-"+mk:tesla&&tr%3===0?"t"+tr:card?"band":"";
+        var g=cell(R0+i*W,R0+(i+1)*W,k,v,{cls:cls,tcls:isC?"oncur":mk?"n0":col,size:v>9999?10.5:12.5,weight:isC?700:500,
+          g:{"class":"tap","data-p":v,tabindex:isC?0:-1,role:"button","aria-label":"تلوين "+v}});
+        if(lv.indexOf(Math.abs(v-c))>-1)outline.push(sector(R0+i*W+2,R0+(i+1)*W-2,k));
+        if(fibs.some(function(f){return f.c===v}))fibPaths.push(sector(R0+i*W+5,R0+(i+1)*W-5,k));
+      }
+      cell(416,438,k,(k*10)+"°",{cls:card?"band":"",size:12,weight:700});
+      cell(438,468,k,SIGNS[(k-1)%12],{cls:card?"band":"",rot:true,size:12.5,tcls:col});
+      cell(468,498,k,DAYS[(k-1)%7],{cls:"band",rot:true,size:13,weight:700});
+    }
+    outline.forEach(function(d){el("path",{d:d,"class":"lvl"})});
+    if(tesla)el("path",{d:"M"+pt(R0+RINGS*W,120)+"L"+pt(R0+RINGS*W,240)+"L"+pt(R0+RINGS*W,360)+"Z","class":"tri"});
+    fibPaths.forEach(function(d){el("path",{d:d,"class":"fibline"})});
+    center(c);
+    $("fib").setAttribute("aria-pressed",fibOn);
+    $("fibBox").hidden=!fibOn;
+    var frows="";
+    fibs.forEach(function(f){
+      var m=[], dist=Math.abs(f.c-c);
+      if(lv.indexOf(dist)>-1)m.push("زاوية "+(dist*10)+"°");
+      if(tesla&&root(f.c)===9)m.push("تسلا 9");
+      if(f.c<base+1||f.c>base+RINGS*36)m.push("خارج العجلة");
+      frows+="<tr><td>"+(f.r*100).toFixed(1)+"%</td><td>"+f.v.toFixed(2)+"</td><td>"+(m.join("، ")||"—")+"</td></tr>";
+    });
+    $("flevels").innerHTML=frows;
+    $("tesla").setAttribute("aria-pressed",tesla);
+    $("teslaBox").hidden=!tesla;
+    var trows="";
+    [3,6,9].forEach(function(d){
+      var hi=c+1, lo=c-1;
+      while(root(hi)!==d)hi++;
+      while(root(lo)!==d)lo--;
+      trows+="<tr><td>"+d+"</td><td>"+hi+"</td><td>"+lo+"</td></tr>";
+    });
+    $("tlevels").innerHTML=trows;
+    var rows="";
+    lv.forEach(function(n){rows+="<tr><td>"+(n*10)+"°</td><td>"+(c+n)+"</td><td>"+(c-n)+"</td></tr>"});
+    $("levels").innerHTML=rows;
+    if(focused){var f=svg.querySelector('[data-p="'+focused+'"]');if(f)f.focus({preventScroll:true})}
+  }
+  var clock={};
+  function center(c){
+    el("circle",{cx:500,cy:500,r:115,style:"fill:var(--panel);stroke:var(--gold);stroke-width:6"});
+    var k=((c-1)%36)+1, a=k*10, tip=pt(111,a), l=pt(95,a-4), r=pt(95,a+4);
+    el("path",{d:"M"+tip+"L"+l+"L"+r+"Z",style:"fill:var(--gold)"});
+    function line(y,size,w){return el("text",{x:500,y:y,"font-size":size,"font-weight":w||500,direction:"ltr"})}
+    clock.day=line(430,15,700);clock.date=line(452,17,700);clock.time=line(476,17);
+    var pr=line(505,27,700);pr.textContent=price.toFixed(2);pr.setAttribute("style","fill:var(--gold)");
+    line(537,16,700).textContent=a+"° = "+root(a);
+    line(560,13).textContent="الخانة "+k+" = "+root(k);
+    clock.hijri=line(582,15,700);
+    tick();
+  }
+  function pad(n){return String(n).padStart(2,"0")}
+  function tick(){
+    var d=new Date(), t=pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+    var sum=t.split("").reduce(function(s,x){return s+Number(x)},0);
+    clock.day.textContent=DAYS[(d.getDay()+6)%7];
+    clock.date.textContent=pad(d.getDate())+" - "+pad(d.getMonth()+1)+" - "+d.getFullYear();
+    clock.time.textContent=t.replace(/(..)(..)(..)/,"$1:$2:$3")+" = "+root(sum);
+    clock.time.style.fill=tesla&&root(sum)%3===0?"var(--tes)":"";
+    try{
+      var parts={};
+      new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(d).forEach(function(x){parts[x.type]=x.value});
+      clock.hijri.textContent=parts.day+" - "+parts.month+" - "+String(parts.year||parts.relatedYear).replace(/\D/g,"");
+    }catch(e){clock.hijri.textContent=""}
+  }
+  function setPrice(v){
+    if(!(v>=37&&v<100000)){$("err").textContent="اكتب سعر بالأرقام الإنجليزية بين 37 و 99999";return false}
+    $("err").textContent="";price=v;save();draw();return true;
+  }
+  input.addEventListener("input",function(){
+    var s=input.value.replace(/[٠-٩]/g,function(x){return x.charCodeAt(0)-1632}).replace("٫",".").replace(/,/g,"").trim();
+    setPrice(s===""?NaN:Number(s));
+  });
+  function step(n){var v=Math.round((price+n)*100)/100;if(setPrice(v))input.value=v}
+  $("up").onclick=function(){step(1)};
+  $("down").onclick=function(){step(-1)};
+  function applyZoom(){svg.style.setProperty("--z",zoom);var s=$("scroll");s.scrollLeft=(s.scrollWidth-s.clientWidth)/2}
+  $("zin").onclick=function(){zoom=Math.min(3,zoom+.35);applyZoom()};
+  $("zout").onclick=function(){zoom=Math.max(1,zoom-.35);applyZoom()};
+  $("tesla").onclick=function(){tesla=!tesla;try{localStorage.setItem("tesla",tesla?"1":"0")}catch(e){}draw()};
+  $("fib").onclick=function(){fibOn=!fibOn;try{localStorage.setItem("fib",fibOn?"1":"0")}catch(e){}draw()};
+  ["high","low","dir"].forEach(function(id){
+    $(id).addEventListener("input",function(){try{localStorage.setItem(id,$(id).value)}catch(e){}draw()});
+  });
+  $("clear").onclick=function(){marks={};save();draw()};
+  function toggle(t){
+    var g=t.closest&&t.closest("[data-p]");if(!g)return;
+    var v=g.getAttribute("data-p"), next={undefined:"g",g:"r",r:"o"}[marks[v]];
+    if(next)marks[v]=next;else delete marks[v];
+    save();draw();
+  }
+  svg.addEventListener("click",function(e){toggle(e.target)});
+  svg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(e.target)}});
+  var auto=true, busy=false;
+  function status(msg,bad){var e=$("status");e.textContent=msg;e.className=bad?"bad":""}
+  function pull(){
+    if(!auto||busy)return;
+    busy=true;
+    var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort()},10000);
+    fetch("https://api.gold-api.com/price/XAU",{signal:ctl.signal,cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){
+        if(!auto)return;
+        var v=j.price, at=new Date(j.updatedAt);
+        if(typeof v!=="number"||!(v>=37&&v<100000)||isNaN(at))throw new Error("bad data");
+        v=Math.round(v*100)/100;
+        if(setPrice(v)&&document.activeElement!==input)input.value=v.toFixed(2);
+        var old=Date.now()-at.getTime()>300000;
+        var when=at.toLocaleString("ar-SA-u-ca-gregory-nu-latn",{dateStyle:"short",timeStyle:"medium"});
+        status((old?"تنبيه: السعر قديم، ممكن السوق مقفل أو المصدر متأخر. آخر تحديث: ":"مباشر من gold-api.com. آخر تحديث: ")+when,old);
+      })
+      .catch(function(){if(auto)status("ما قدرت أجيب السعر. الرقم الظاهر ليس مباشر، وبعيد المحاولة بعد 30 ثانية",true)})
+      .then(function(){clearTimeout(timer);busy=false});
+  }
+  function manual(){auto=false;$("live").hidden=false;status("التحديث المباشر متوقف، السعر يدوي",true)}
+  input.addEventListener("input",manual);
+  $("up").addEventListener("click",manual);
+  $("down").addEventListener("click",manual);
+  $("live").onclick=function(){auto=true;this.hidden=true;input.blur();status("جاري جلب السعر…");pull()};
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+  draw();setInterval(tick,1000);pull();setInterval(pull,30000);
+})();
+</script>
+
+</body></html>
